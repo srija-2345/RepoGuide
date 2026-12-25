@@ -1,40 +1,31 @@
-# RepoGuide — GitHub Repository Knowledge Assistant
-
-RepoGuide is an AI-powered assistant designed to help developers understand GitHub repositories by answering questions about their source code and documentation.
-
-## Planned Features
-
-- Retrieve repository files from GitHub.
-- Split source code and documentation into meaningful chunks.
-- Generate embeddings and search for relevant content using FAISS.
-- Use Retrieval-Augmented Generation (RAG) to answer questions grounded in repository content.
-- Provide source file references to help users verify answers.
-- Offer an interactive interface for asking repository-related questions.
-
 ## Technology Stack
 
-- **Language:** Python
-- **API Integration:** GitHub REST API
-- **Embeddings:** Sentence Transformers
-- **Vector Search:** FAISS
-- **LLM Integration:** API-based language model
+- **Programming Language:** Python
 - **User Interface:** Streamlit
+- **Repository Loading:** GitHub codeload and Requests
+- **Text Processing:** Custom file filtering and text chunking
+- **Embeddings:** Sentence Transformers (`all-MiniLM-L6-v2`)
+- **Vector Search:** FAISS
+- **LLM Integration:** Google Gemini with Groq fallback
+- **Chat History Storage:** SQLite
 
 ## Project Status
 
-Currently in the initial setup phase. Features will be implemented and tested incrementally.
+RepoGuide is an implemented AI-powered GitHub Repository Knowledge Assistant.
 
-## Chat storage
+It currently supports:
 
-Chat history is stored in a local SQLite database file named
-`repoguide_history.db`. No external database service or database credentials
-are required. On hosted platforms, local files may be removed when the app
-restarts or is redeployed, so this storage is best for development or
-temporary chat history.
+- Loading public GitHub repositories using their repository URLs.
+- Extracting relevant source-code and documentation files.
+- Splitting files into smaller text chunks for processing.
+- Generating vector embeddings using Sentence Transformers.
+- Storing and searching embeddings using FAISS.
+- Retrieving relevant repository content to answer user questions using RAG.
+- Generating AI-powered answers using Google Gemini with Groq fallback.
+- Displaying source-file references to help users verify answers.
+- Providing an interactive Streamlit interface.
+- Storing, retrieving, and deleting chat history using a local SQLite database.
 
-## Goals
+## Chat Storage
 
-- Improve understanding of unfamiliar codebases.
-- Retrieve relevant code and documentation efficiently.
-- Generate answers grounded in repository evidence.
-- Evaluate retrieval quality and answer reliability.
+Chat history is stored in a local SQLite database file named `repoguide_history.db`. No external database service or database credentials are required. On hosted platforms, local files may be removed when the app restarts or is redeployed, so this storage is best for development or temporary chat history.
